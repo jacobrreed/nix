@@ -1,0 +1,27 @@
+{ den, ... }:
+{
+  den.aspects.flameshot.homeManager = { ... }: {
+    services.flameshot = {
+      enable = true;
+      settings = {
+        General = {
+          checkForUpdates = false;
+          contrastOpacity = 188;
+          copyOnDoubleClick = true;
+          disabledTrayIcon = false;
+          drawColor = "#ff0000";
+          drawFontSize = 7;
+          historyConfirmationToDelete = false;
+          savePath = "/Users/jrreed/Pictures";
+          showHelp = false;
+          showStartupLaunchMessage = false;
+          startupLaunch = true;
+        };
+        Shortcuts = {
+          SCREENSHOT_HISTORY = "\\x10";
+          TAKE_SCREENSHOT = "F13";
+        };
+      };
+    };
+  };
+}
