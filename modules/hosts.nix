@@ -1,7 +1,10 @@
 { lib, ... }:
+let
+  settings = import ../settings.nix;
+in
 {
-  den.hosts.aarch64-darwin.jrreed-mac = {
-    users.jrreed = { };
+  den.hosts.${settings.hostPlatform}.${settings.hostname} = {
+    users.${settings.username} = { };
   };
 
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];

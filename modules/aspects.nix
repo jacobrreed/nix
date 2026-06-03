@@ -1,6 +1,9 @@
 { den, ... }:
+let
+  settings = import ../settings.nix;
+in
 {
-  den.aspects.jrreed-mac = {
+  den.aspects.${settings.hostname} = {
     includes = [
       den.aspects.system
       den.aspects.packages
@@ -15,7 +18,7 @@
     ];
   };
 
-  den.aspects.jrreed = {
+  den.aspects.${settings.username} = {
     includes = [
       den.aspects.shell-zsh
       den.aspects.git

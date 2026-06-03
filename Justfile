@@ -1,7 +1,5 @@
 set shell := ["zsh", "-cu"]
 
-configuration := "jrreed-mac"
-
 write-flake:
     nix run .#write-flake
 

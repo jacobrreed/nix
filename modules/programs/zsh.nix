@@ -1,4 +1,7 @@
 { den, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.shell-zsh.homeManager = { config, lib, pkgs, ... }: {
     programs.fzf = {
@@ -146,7 +149,7 @@
         }
 
         drs() {
-          nix build "$HOME/nix#darwinConfigurations.jrreed-mac.system" && sudo ./result/activate
+          nix build "${settings.repoDirectory}#darwinConfigurations.${settings.hostname}.system" && sudo ./result/activate
         }
 
         y() {

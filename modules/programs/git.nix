@@ -1,4 +1,7 @@
 { den, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.git.homeManager = { ... }: {
     programs.delta = {
@@ -14,8 +17,8 @@
       enable = true;
       settings = {
         user = {
-          name = "jrreed";
-          email = "jacob.reed@oracle.com";
+          name = settings.gitUserName;
+          email = settings.gitUserEmail;
         };
         core = {
           editor = "nvim";

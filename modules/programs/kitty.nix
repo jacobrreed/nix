@@ -1,4 +1,7 @@
 { den, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.kitty.homeManager =
     { config, lib, ... }:
@@ -217,11 +220,11 @@
       };
 
       home.file.".config/kitty/pass_keys.py".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/assets/kitty/pass_keys.py";
+        config.lib.file.mkOutOfStoreSymlink "${settings.repoDirectory}/assets/kitty/pass_keys.py";
       home.file.".config/kitty/kitty_scrollback_nvim.py".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/assets/kitty/kitty_scrollback_nvim.py";
+        config.lib.file.mkOutOfStoreSymlink "${settings.repoDirectory}/assets/kitty/kitty_scrollback_nvim.py";
       home.file.".config/kitty/kitty_scroll_prompt.py".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/assets/kitty/kitty_scroll_prompt.py";
+        config.lib.file.mkOutOfStoreSymlink "${settings.repoDirectory}/assets/kitty/kitty_scroll_prompt.py";
 
       xdg.configFile."kitty/kitty.conf".force = true;
       xdg.configFile."kitty/diff.conf".force = true;

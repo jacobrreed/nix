@@ -1,6 +1,6 @@
 {
   flake-file = {
-    description = "jrreed nix-darwin configuration";
+    description = "nix-darwin configuration";
 
     inputs = {
       nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

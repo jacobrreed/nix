@@ -30,7 +30,7 @@
         if [ -L "$target" ]; then
           resolved="$(readlink "$target")"
           case "$resolved" in
-            /Users/jrreed/dotfiles/*|../dotfiles/*|dotfiles/*)
+            $HOME/dotfiles/*|../dotfiles/*|dotfiles/*)
               echo "Removing managed dotfiles symlink: $target -> $resolved"
               rm "$target"
               ;;

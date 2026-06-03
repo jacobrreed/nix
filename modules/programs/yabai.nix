@@ -1,4 +1,7 @@
 { den, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.yabai.darwin = { config, ... }: {
     services.yabai = {
@@ -93,11 +96,11 @@
     };
 
     launchd.user.agents.yabai.serviceConfig.EnvironmentVariables.HOME =
-      config.users.users.jrreed.home;
+      config.users.users.${settings.username}.home;
   };
 
   den.aspects.yabai.provides.to-users.homeManager = { config, ... }: {
     xdg.configFile."yabai".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/assets/yabai";
+      config.lib.file.mkOutOfStoreSymlink "${settings.repoDirectory}/assets/yabai";
   };
 }

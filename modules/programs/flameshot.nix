@@ -1,6 +1,6 @@
 { den, ... }:
 {
-  den.aspects.flameshot.homeManager = { ... }: {
+  den.aspects.flameshot.homeManager = { config, ... }: {
     services.flameshot = {
       enable = true;
       settings = {
@@ -12,7 +12,7 @@
           drawColor = "#ff0000";
           drawFontSize = 7;
           historyConfirmationToDelete = false;
-          savePath = "/Users/jrreed/Pictures";
+          savePath = "${config.home.homeDirectory}/Pictures";
           showHelp = false;
           showStartupLaunchMessage = false;
           startupLaunch = true;

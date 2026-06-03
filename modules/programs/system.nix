@@ -1,15 +1,18 @@
 { den, inputs, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.system.darwin = { ... }: {
-    nixpkgs.hostPlatform = "aarch64-darwin";
+    nixpkgs.hostPlatform = settings.hostPlatform;
     nixpkgs.config.allowUnfree = true;
 
-    users.users.jrreed.home = "/Users/jrreed";
-    system.primaryUser = "jrreed";
+    users.users.${settings.username}.home = settings.homeDirectory;
+    system.primaryUser = settings.username;
 
-    networking.hostName = "jrreed-mac";
-    networking.localHostName = "jrreed-mac";
-    networking.computerName = "jrreed-mac";
+    networking.hostName = settings.hostname;
+    networking.localHostName = settings.hostname;
+    networking.computerName = settings.hostname;
 
     programs.zsh.enable = true;
     environment.shells = [ ];
@@ -24,7 +27,7 @@
       ];
       trusted-users = [
         "root"
-        "jrreed"
+        settings.username
       ];
       substituters = [
         "https://cache.nixos.org"

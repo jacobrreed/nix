@@ -1,9 +1,12 @@
 { den, ... }:
+let
+  settings = import ../../settings.nix;
+in
 {
   den.aspects.homebrew.darwin = { ... }: {
     homebrew = {
       enable = true;
-      user = "jrreed";
+      user = settings.username;
       enableZshIntegration = true;
 
       onActivation = {

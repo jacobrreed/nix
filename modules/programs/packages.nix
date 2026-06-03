@@ -2,7 +2,7 @@
 {
   den.aspects.packages.darwin = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      inputs.nvim-config.packages.aarch64-darwin.default
+      inputs.nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
       bashInteractive
       bat
       btop
