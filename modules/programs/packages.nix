@@ -43,6 +43,7 @@
       lua
       luarocks
       lsd
+      mise
       mediainfo
       nodejs
       oci-cli

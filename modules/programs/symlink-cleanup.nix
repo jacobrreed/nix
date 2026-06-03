@@ -1,6 +1,7 @@
 { den, ... }:
 {
-  den.aspects.symlink-cleanup.homeManager = { lib, ... }:
+  den.aspects.symlink-cleanup.homeManager =
+    { lib, ... }:
     let
       managedPaths = [
         ".config/bat"
@@ -14,6 +15,7 @@
         ".config/lazygit"
         ".config/lazygit/config.yml"
         ".config/lsd"
+        ".config/mise"
         ".config/skhd"
         ".config/sketchybar"
         ".config/starship"
@@ -25,18 +27,20 @@
         ".gitconfig"
         ".zshrc"
       ];
-      script = builtins.concatStringsSep "\n" (map (path: ''
-        target="$HOME/${path}"
-        if [ -L "$target" ]; then
-          resolved="$(readlink "$target")"
-          case "$resolved" in
-            $HOME/dotfiles/*|../dotfiles/*|dotfiles/*)
-              echo "Removing managed dotfiles symlink: $target -> $resolved"
-              rm "$target"
-              ;;
-          esac
-        fi
-      '') managedPaths);
+      script = builtins.concatStringsSep "\n" (
+        map (path: ''
+          target="$HOME/${path}"
+          if [ -L "$target" ]; then
+            resolved="$(readlink "$target")"
+            case "$resolved" in
+              $HOME/dotfiles/*|../dotfiles/*|dotfiles/*)
+                echo "Removing managed dotfiles symlink: $target -> $resolved"
+                rm "$target"
+                ;;
+            esac
+          fi
+        '') managedPaths
+      );
     in
     {
       home.activation.removeManagedDotfileSymlinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] script;

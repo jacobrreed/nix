@@ -14,8 +14,18 @@ in
     networking.localHostName = settings.hostname;
     networking.computerName = settings.hostname;
 
-    programs.zsh.enable = true;
+    programs.zsh = {
+      enable = true;
+      enableBashCompletion = false;
+      enableCompletion = false;
+      enableGlobalCompInit = false;
+      promptInit = "";
+    };
     environment.shells = [ ];
+    environment.systemPath = [
+      "/opt/homebrew/bin"
+      "/opt/homebrew/sbin"
+    ];
     environment.pathsToLink = [ "/share/zsh" ];
     home-manager.useGlobalPkgs = true;
     home-manager.backupFileExtension = "hm-backup";

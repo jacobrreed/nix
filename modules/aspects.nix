@@ -28,6 +28,7 @@ in
       den.aspects.zoxide
       den.aspects.lazygit
       den.aspects.yazi
+      den.aspects.mise
       den.aspects.lsd
       den.aspects.bat
       den.aspects.btop

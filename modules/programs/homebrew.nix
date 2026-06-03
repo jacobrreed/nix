@@ -7,7 +7,7 @@ in
     homebrew = {
       enable = true;
       user = settings.username;
-      enableZshIntegration = true;
+      enableZshIntegration = false;
 
       onActivation = {
         autoUpdate = false;
