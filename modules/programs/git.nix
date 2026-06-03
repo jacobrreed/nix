@@ -29,6 +29,9 @@ in
         pull.rebase = true;
         push.autoSetupRemote = true;
         http.postBuffer = 157286400;
+        http."https://*.oracle.com".sslVerify = false;
+        http."https://*.oraclecorp.com".sslVerify = false;
+        http."https://*.oracleiaas.com".sslVerify = false;
         rerere.enabled = true;
         column.ui = "auto";
         branch.sort = "-committerdate";
