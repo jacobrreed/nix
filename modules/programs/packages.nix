@@ -9,6 +9,7 @@
       caffeine
       chafa
       cmake
+      comma
       commitizen
       coreutils
       curl
