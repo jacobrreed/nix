@@ -32,6 +32,7 @@ in
         http."https://*.oracle.com".sslVerify = false;
         http."https://*.oraclecorp.com".sslVerify = false;
         http."https://*.oracleiaas.com".sslVerify = false;
+        http."https://oci.private.devops.scmservice.us-phoenix-1.oci.oracleiaas.com".sslVerify = false;
         rerere.enabled = true;
         column.ui = "auto";
         branch.sort = "-committerdate";
