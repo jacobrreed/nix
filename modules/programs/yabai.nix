@@ -74,9 +74,9 @@ in
         yabai -m rule --add app=".*Proton Pass.*" manage=off
         yabai -m rule --add app=".*Chromium.*" manage=off
         yabai -m rule --add app=".*Slack.*" manage=on space=5
-        yabai -m rule --add app="^Microsoft Outlook$" title=".*[Rr]eminder.*" manage=off space=1
+        yabai -m rule --add app="^Microsoft Outlook$" title="^[0-9]+ Reminders?$" manage=off space=1
         yabai -m rule --add app="^Microsoft Outlook$" subrole!="^AXStandardWindow$" manage=off
-        yabai -m rule --add app="^Microsoft Outlook$" subrole="^AXStandardWindow$" title!=".*[Rr]eminder.*" manage=on space=2
+        yabai -m rule --add app="^Microsoft Outlook$" subrole="^AXStandardWindow$" title!="^[0-9]+ Reminders?$" manage=on space=2
         yabai -m rule --add app=".*zoom.*" subrole!="^AXStandardWindow$" manage=off
         yabai -m rule --add app=".*zoom.*" subrole="^AXStandardWindow$" manage=on space=3
         yabai -m rule --add app=".*Firefox.*" manage=on space=1
