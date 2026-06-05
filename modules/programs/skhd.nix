@@ -1,7 +1,8 @@
 { den, ... }:
 let
   skhdConfig = ''
-    cmd + shift - r: yabai --restart-service
+    # yabai is managed by nix-darwin as org.nixos.yabai; yabai --restart-service targets yabai's own helper and hangs.
+    cmd + shift - r: launchctl kickstart -k "gui/$(id -u)/org.nixos.yabai"
 
     cmd - 1 : yabai -m space --focus 1
     cmd - 2 : yabai -m space --focus 2
